@@ -1,87 +1,43 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SURATKU - Sistem Pengelolaan Surat</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-  body{background:#FDF8F0;display:flex;justify-content:center}
-  .phone{width:100%;max-width:420px;min-height:100vh;background:#FDF8F0;padding:20px 18px 90px;position:relative}
-  .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .header h2{font-size:20px}
-  .header h2 span{color:#14B8A6}
-  .avatar{width:40px;height:40px;background:#14B8A6;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
-  .hero{background:#14B8A6;color:white;border-radius:20px;padding:20px}
-  .hero p{font-size:13px;opacity:.9}
-  .hero h1{font-size:42px;margin:5px 0}
-  .hero small{background:rgba(255,255,255,.25);padding:5px 10px;border-radius:20px;font-size:11px}
-  .row{display:flex;gap:12px;margin:14px 0}
-  .card{flex:1;background:white;border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-  .card b{font-size:22px;display:block}
-  .card span{font-size:12px;color:#666}
-  .search{background:white;border-radius:12px;padding:12px;display:flex;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-  .search input{border:none;outline:none;width:100%}
-  .tabs{display:flex;gap:8px;margin:14px 0}
-  .tabs button{flex:1;padding:9px;border:none;border-radius:20px;background:#E8E8E8;font-weight:bold}
-  .tabs button.active{background:#0F766E;color:white}
-  .surat{background:white;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;gap:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-  .icon{width:46px;height:46px;border-radius:12px;background:#CCFBF1;display:flex;align-items:center;justify-content:center;font-size:22px}
-  .surat h4{font-size:14px}
-  .surat p{font-size:12px;color:#777;margin:3px 0}
-  .badge{font-size:10px;padding:3px 8px;border-radius:20px;background:#FEF3C7}
-  .badge.masuk{background:#DCFCE7}
-  .detail{background:white;border-radius:20px;padding:18px;margin-top:10px}
-  .detail p{font-size:13px;color:#555;margin:8px 0;line-height:1.5}
-  .btn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:bold;margin-top:10px;font-size:14px}
-  .btn-hijau{background:#0F766E;color:white}
-  .btn-putih{background:white;border:1px solid #ddd}
-  .bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:white;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}
-  .bottom div{text-align:center;font-size:11px;color:#999;cursor:pointer}
-  .bottom div.active{color:#0F766E;font-weight:bold}
-  .hidden{display:none}
-  input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0;outline:none}
-</style>
-</head>
-<body>
-<div class="phone">
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURATKU</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#FDF8F0}.phone{max-width:420px;margin:auto;padding:18px 16px 100px}
+.hero{background:#14B8A6;color:#fff;border-radius:20px;padding:20px}.hero h1{font-size:40px}
+.row{display:flex;gap:10px;margin:12px 0}.card{flex:1;background:#fff;border-radius:14px;padding:14px}
+.surat{background:#fff;border-radius:14px;padding:13px;margin-bottom:10px;display:flex;gap:10px;cursor:pointer}
+.detail{background:#fff;border-radius:16px;padding:16px;margin-top:10px}
+.btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;margin-top:8px}
+.hijau{background:#0F766E;color:#fff}.putih{background:#fff;border:1px solid #ddd}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #eee}
+.bottom div{text-align:center;font-size:11px;color:#999}.bottom div.on{color:#0F766E;font-weight:bold}
+.hidden{display:none}input,select,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:9px;margin:5px 0}
+</style></head><body><div class="phone">
 
-  <!-- HALAMAN 1 : DASHBOARD -->
-  <div id="page-dashboard">
-    <div class="header"><h2>Halo, Admin 👋<br><span>SURATKU</span></h2><div class="avatar">A</div></div>
-    <div class="hero"><p>Total Surat Masuk</p><h1>24 Surat</h1><small>● 5 Disposisi Menunggu</small></div>
-    <div class="row">
-      <div class="card" onclick="showPage('surat')"><b>18</b><span>Surat Keluar</span><p style="color:#14B8A6;font-size:12px;margin-top:6px">Lihat →</p></div>
-      <div class="card" onclick="showPage('surat')"><b>5</b><span>Disposisi</span><p style="color:#F59E0B;font-size:12px;margin-top:6px">Segera Proses →</p></div>
-    </div>
-    <h3 style="font-size:15px;margin-bottom:10px">Surat Terbaru</h3>
-    <div class="surat" onclick="showDetail('Surat 001 - Undangan Rapat','Dinas Pendidikan','Undangan rapat koordinasi pengelolaan surat digital, hari Senin jam 09.00 di Aula.')">
-      <div class="icon">📩</div><div><h4>Surat 001 - Undangan Rapat</h4><p>Dinas Pendidikan • Hari ini</p><span class="badge masuk">Surat Masuk</span></div>
-    </div>
-    <div class="surat" onclick="showDetail('Surat 002 - Permohonan Data','Kelurahan Sumobito','Permohonan data siswa untuk keperluan pendataan wilayah.')">
-      <div class="icon">📄</div><div><h4>Surat 002 - Permohonan Data</h4><p>Kelurahan Sumobito • Kemarin</p><span class="badge">Perlu Disposisi</span></div>
-    </div>
-  </div>
+<div id="p1">
+<h2>Halo, Admin 👋<br><span style="color:#14B8A6">SURATKU</span></h2>
+<div class="hero" style="margin-top:12px"><p>Total Surat Masuk</p><h1>24 Surat</h1><p>● 5 Disposisi Menunggu</p></div>
+<div class="row"><div class="card" onclick="go('p2')"><b style="font-size:22px">18</b><br><small>Surat Keluar</small><p style="color:#14B8A6">Lihat →</p></div><div class="card" onclick="go('p2')"><b style="font-size:22px">5</b><br><small>Disposisi</small><p style="color:#F59E0B">Proses →</p></div></div>
+<h3>Surat Terbaru</h3>
+<div class="surat" onclick="detail('Surat 001 - Undangan Rapat','Dinas Pendidikan','Undangan rapat koordinasi Senin jam 09.00 di Aula.')"><div>📩</div><div><b>Surat 001 - Undangan Rapat</b><br><small>Dinas Pendidikan • Hari ini</small></div></div>
+<div class="surat" onclick="detail('Surat 002 - Permohonan Data','Kelurahan Sumobito','Permohonan data siswa untuk pendataan.')"><div>📄</div><div><b>Surat 002 - Permohonan Data</b><br><small>Kelurahan Sumobito • Kemarin</small></div></div>
+</div>
 
-  <!-- HALAMAN 2 : DAFTAR SURAT -->
-  <div id="page-surat" class="hidden">
-    <div class="header"><h2>Daftar Surat</h2><div class="avatar">A</div></div>
-    <div class="search">🔍 <input id="cari" onkeyup="filterSurat()" placeholder="Cari nomor / pengirim surat..."></div>
-    <div class="tabs">
-      <button id="tabMasuk" class="active" onclick="filterTab('masuk')">Surat Masuk</button>
-      <button id="tabKeluar" onclick="filterTab('keluar')">Surat Keluar</button>
-    </div>
-    <div id="listSurat">
-      <div class="surat" data-jenis="masuk" onclick="showDetail('Surat 001 - Undangan Rapat','Dinas Pendidikan','Undangan rapat koordinasi.')"><div class="icon">📩</div><div><h4>Surat 001 - Undangan Rapat</h4><p>Dinas Pendidikan</p><span class="badge masuk">Masuk</span></div></div>
-      <div class="surat" data-jenis="masuk" onclick="showDetail('Surat 002 - Permohonan Data','Kelurahan Sumobito','Permohonan data siswa.')"><div class="icon">📄</div><div><h4>Surat 002 - Permohonan Data</h4><p>Kelurahan Sumobito</p><span class="badge">Disposisi</span></div></div>
-      <div class="surat" data-jenis="keluar" onclick="showDetail('Surat 010 - Balasan Dinas','SMPN 1 Sumobito','Surat balasan ke Dinas Pendidikan.')"><div class="icon">📤</div><div><h4>Surat 010 - Balasan Dinas</h4><p>Ke Dinas Pendidikan</p><span class="badge masuk">Keluar</span></div></div>
-    </div>
-    <button class="btn btn-hijau" onclick="showPage('tambah')">+ Tambah Surat Baru</button>
-  </div>
+<div id="p2" class="hidden"><h2>Daftar Surat</h2><input id="cari" onkeyup="cari()" placeholder="🔍 Cari surat...">
+<div id="list">
+<div class="surat" onclick="detail('Surat 001 - Undangan Rapat','Dinas Pendidikan','Undangan rapat.')"><div>📩</div><div><b>Surat 001</b><br><small>Dinas Pendidikan</small></div></div>
+<div class="surat" onclick="detail('Surat 002 - Permohonan Data','Kelurahan Sumobito','Permohonan data.')"><div>📄</div><div><b>Surat 002</b><br><small>Kelurahan Sumobito</small></div></div>
+<div class="surat" onclick="detail('Surat 010 - Balasan Dinas','SMPN 1 Sumobito','Balasan ke Dinas.')"><div>📤</div><div><b>Surat 010</b><br><small>Ke Dinas Pendidikan</small></div></div>
+</div><button class="btn hijau" onclick="go('p4')">+ Tambah Surat Baru</button></div>
 
-  <!-- HALAMAN 3 : DETAIL -->
-  <div id="page-detail" class="hidden">
-    <h2 style="margin-bottom:12px">Detail Surat</h2>
-    <div class="detail">
-      <h3 id="judulDetail">Surat 001</h3>
-      <p
+<div id="p3" class="hidden"><h2>Detail Surat</h2><div class="detail"><h3 id="j"></h3><p id="is"></p><p>📎 surat.pdf</p><select><option>Kepala Sekolah</option><option>Tata Usaha</option><option>Waka Kurikulum</option></select><textarea placeholder="Catatan disposisi..."></textarea><button class="btn hijau" onclick="alert('✅ Disposisi Terkirim!')">Kirim Disposisi</button><button class="btn putih" onclick="alert('📂 Diarsipkan!')">Arsipkan</button></div></div>
+
+<div id="p4" class="hidden"><h2>+ Tambah Surat</h2><div class="detail"><input placeholder="No. Surat"><input placeholder="Pengirim"><input type="date"><textarea placeholder="Perihal"></textarea><button class="btn hijau" onclick="alert('✅ Tersimpan!');go('p2')">Simpan</button></div></div>
+
+</div>
+<div class="bottom"><div id="n1" class="on" onclick="go('p1')">🏠<br>Home</div><div id="n2" onclick="go('p2')">✉️<br>Surat</div><div onclick="go('p4')">➕<br>Tambah</div><div onclick="alert('Admin SMPN 1 Sumobito')">👤<br>Profil</div></div>
+<script>
+function go(p){['p1','p2','p3','p4'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.getElementById('n1').className=p=='p1'?'on':'';document.getElementById('n2').className=p=='p2'?'on':'';window.scrollTo(0,0)}
+function detail(j,peng,isi){document.getElementById('j').innerText=j;document.getElementById('is').innerText='Pengirim: '+peng+' | '+isi;go('p3')}
+function cari(){let q=document.getElementById('cari').value.toLowerCase();document.querySelectorAll('#list .surat').forEach(e=>{e.style.display=e.innerText.toLowerCase().includes(q)?'flex':'none'})}
+</script></body></html>
